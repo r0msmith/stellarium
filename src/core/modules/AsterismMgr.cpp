@@ -98,6 +98,8 @@ void AsterismMgr::init()
 	StelApp *app = &StelApp::getInstance();
 	connect(app, &StelApp::languageChanged, this, &AsterismMgr::updateI18n);
 	connect(&app->getSkyCultureMgr(), &StelSkyCultureMgr::currentSkyCultureChanged, this, &AsterismMgr::updateSkyCulture);
+	connect(this, &AsterismMgr::hasUpdatedSkyCulture, &app->getSkyCultureMgr(), &StelSkyCultureMgr::getCurrentSkyCultureHtmlDescription);
+
 
 	QString displayGroup = N_("Display Options");
 	addAction("actionShow_Asterism_Lines", displayGroup, N_("Asterism lines"), "linesDisplayed", "Alt+A");	
@@ -199,6 +201,7 @@ void AsterismMgr::updateSkyCulture(const StelSkyCulture& skyCulture)
 
 	// Translate asterism names for the new sky culture
 	updateI18n();
+	emit hasUpdatedSkyCulture();
 }
 
 void AsterismMgr::setLinesColor(const Vec3f& color)

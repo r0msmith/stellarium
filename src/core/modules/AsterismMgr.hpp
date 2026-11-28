@@ -235,6 +235,7 @@ signals:
 	void namesFadeDurationChanged(const float duration);
 	void linesFadeDurationChanged(const float duration);
 	void rayHelpersFadeDurationChanged(const float duration);
+	void hasUpdatedSkyCulture(); //!< emitted at end of updateSkyCulture()
 
 private slots:
 	//! Loads new asterism data and art if the SkyCulture has changed.
